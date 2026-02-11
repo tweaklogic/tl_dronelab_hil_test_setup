@@ -2,7 +2,7 @@
 
 ## Hardware-In-the-Loop (HIL) Testing
 
-Hardware-In-Loop (HIL) testing is a simulation technique used to validate complex real-time embedded systems. In HIL testing, the physical hardware, DJI drone in our case is connected to a simulation environment that mimics the real-world conditions the device would operate in. This allows developers to test the system's behavior, safety features, and performance safely and repeatedly without the risks and costs associated with actual field testing such as crashing a real drone or taking permission for various civil aviation authorities.
+Hardware-In-Loop (HIL) testing is a simulation technique used to validate complex real-time embedded systems. In HIL testing, the physical hardware, DJI drone in our case is connected to a simulation environment that mimics the real-world conditions the device would operate in. This allows developers to test the system's behaviour, safety features, and performance safely and repeatedly without the risks and costs associated with actual field testing such as crashing a real drone or taking permission for various civil aviation authorities.
 
 Over here we are testing Video Object Detection using AI. The application is running on the target STM32MP257F-DK and the 3
 
@@ -41,7 +41,7 @@ The setup has three parts:
 
 ![On prem](resources/on-prem_model_training.png)
 
-Publically available datasets are taken from Huggingface and Kaggle to train computer vision Neural Networks.
+Publicly available datasets are taken from Huggingface and Kaggle to train computer vision Neural Networks.
 
 The trained models are deployed on STM32MP257F-DK board using OTA update services.
 
@@ -69,11 +69,11 @@ The Web interface has the following features:
 
 This is a backend MQTT service to get the MPU statistics. The MQTT broker itself runs on the Command and Control server. The Web interface is the client subscribing to various MQTT topics.
 
-* Inference time: It shows the amount of time required to process a single video frame for interence.
+* Inference time: It shows the amount of time required to process a single video frame for inference.
 
 * CPU usage: It shows the ARM Cortex CPU usage for the SoC. It is a bit high for this experiment setup but for production hardened code, it will be significant lower.
 
-* RAM: The board has 4GB of RAM, our AI objection detection program just comsumes 400 MB of memory, a production hardened code will approximately use one forth of the memory.
+* RAM: The board has 4GB of RAM, our AI objection detection program just consumes 400 MB of memory, a production hardened code will approximately use one forth of the memory.
 
 * Power: This is the main highlight. There are lots of Object detection demos available on the internet, no one can run AI object detection under 2 Watts of power.
 
@@ -89,13 +89,13 @@ There is a Python Flask REST API gateway running on the Command and Control serv
 
     * NN inference feed: This is the output feed from STM32MP257-DK kit. Bounding boxes are overlaid on the output stream with label and confidence percentage by the SoC.
 
-* `TV On`: This turns On the Smart TV and the Video streaming Raspbery Pi.
+* `TV On`: This turns On the Smart TV and the Video streaming Raspberry Pi.
 
 * `TV Off`: This turns Off the TV and Raspberry Pi.
 
 * `Webcam`: This forward the webcam video stream to the STM32MP257F-DK board which is used by the object detection application to run inference on models we deploy remotely.
 
-* `Dronecam`: If the DJI Mini 2 drone is switched On, this button switches the video stream which is comming from the drone.
+* `Dronecam`: If the DJI Mini 2 drone is switched On, this button switches the video stream which is coming from the drone.
 
 #### AI model
 
@@ -103,17 +103,17 @@ This section controls the object detection application on the STM32MP257F-DK boa
 
 * `Stop`: This kills the application and stops the *NN inference feed*.
 
-* `Generic`: This is *SSD Mobilenet V2 FPN* model tarined on *COCO* image dataset. This was downloaded from STM32 AI model zoo github. Pressing this button starts the object detection application with this model.
+* `Generic`: This is *SSD Mobilenet V2 FPN* model trained on *COCO* image dataset. This was downloaded from STM32 AI model zoo github. Pressing this button starts the object detection application with this model.
 
-* `Agriculture`: This runs a on-prem trained *SSD Mobilenet V2 FPN* model with publically available fruits dataset from Huggingface which can only detect eight types of fruits.
+* `Agriculture`: This runs a on-prem trained *SSD Mobilenet V2 FPN* model with publicly available fruits dataset from Huggingface which can only detect eight types of fruits.
 
-* `Military`: This again runs an on-prem trained *SSD Mobilenet V2 FPN* model with publically available military dataset from Huggingface. It can supposively detect 10 different field artilleries, generic planes and helicoptors.
+* `Military`: This again runs an on-prem trained *SSD Mobilenet V2 FPN* model with publicly available military dataset from Huggingface. It can supposedly detect 10 different field artillery, generic planes and helicopters.
 
-* `Miltary Aircrafts`: This again runs an on-prem trained *SSD Mobilenet V2 FPN* model with publically available fighterjet dataset from Huggingface. It can detect 5 different types of fighter jets.
+* `Miltary Aircrafts`: This again runs an on-prem trained *SSD Mobilenet V2 FPN* model with publicly available fighter-jet dataset from Huggingface. It can detect 5 different types of fighter jets.
 
 #### Test video
 
-This section plays royalty free and AI generated test videos for the above section. Users can play seaparate video, mix and match, and play around.
+This section plays royalty free and AI generated test videos for the above section. Users can play separate video, mix and match, and play around.
 
 #### Drone controls:
 
@@ -124,3 +124,8 @@ This was the most difficult to automate! Here we are showing, we can effectively
 The drone power sequencing board is used to control the drone's power through web interface.
 DJI Fly App is controlled through Android Debug Bridge (ADB) interface.
 
+#### Command and Control
+
+The command and control server is the web facing server which hosts all the services.
+
+![Drone setup](resources/command_and_control_server.png)
